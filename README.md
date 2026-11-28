@@ -12,14 +12,17 @@ Static site for **Clicksy™**, the GLP-1 dose-splitting and savings tracker.
 
 ## Deploy
 
-For Cloudflare Workers Builds, connect `main` from this repository. Set the build
-command to `node scripts/build-static.mjs` and deploy with `npx wrangler@4.169.0 deploy`.
-The build copies public HTML and assets to `dist/`. No Worker script runs for page
-requests. Associate the production web hostnames in Cloudflare at cutover.
+Cloudflare Workers Builds deploys the `main` branch to `clicksy-site`. It builds with
+`node scripts/build-static.mjs` and deploys with `npx --yes wrangler@4.169.0 deploy`.
+The build copies public HTML and assets to `dist/`.
 
-The existing Vercel configuration remains available during verification and rollback.
+The production URL is <https://www.lazaruslabs.app>. Both hostnames are configured
+as Worker custom domains in Cloudflare. The zone's `Clicksy apex to www` redirect
+preserves the path and query string.
 
-Production URL: <https://lazaruslabs.app>
+Vercel automatic Git deployments are disabled for this repository. For a DNS
+rollback, the prior CNAME values are saved as `vercel-rollback-apex` and
+`vercel-rollback-www` in the Cloudflare zone. Both were DNS-only with Auto TTL.
 
 ## Editing prices
 
