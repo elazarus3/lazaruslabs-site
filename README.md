@@ -12,8 +12,12 @@ Static site for **Clicksy™**, the GLP-1 dose-splitting and savings tracker.
 
 ## Deploy
 
-Pushes to `main` deploy automatically. No build step, no dependencies — the site is
-already static HTML, and `vercel.json` pins the output directory to the repo root.
+For Cloudflare Workers Builds, connect `main` from this repository. Set the build
+command to `node scripts/build-static.mjs` and deploy with `npx wrangler@4.169.0 deploy`.
+The build copies public HTML and assets to `dist/`. No Worker script runs for page
+requests. Associate the production web hostnames in Cloudflare at cutover.
+
+The existing Vercel configuration remains available during verification and rollback.
 
 Production URL: <https://lazaruslabs.app>
 
