@@ -52,8 +52,27 @@
   .btn:hover{background:var(--blue-600)}
   .btn.ghost{background:transparent;color:var(--blue);border-color:var(--line)}
   main>section{padding:72px 0}
-  .hero{padding:52px 20px 42px;text-align:center}
-  .hero img{width:76px;height:76px}
+  nav.links a.btn,.btn:not(.ghost){color:white;background:#09569b}
+  nav.links a.btn:hover,.btn:not(.ghost):hover{background:#073d70}
+  .hero{padding:48px 20px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:32px}
+  .hero .cta{justify-content:flex-start}
+  .hero .eyebrow{margin:0}
+  .hero h1{font-size:clamp(34px,4.8vw,56px);letter-spacing:-.04em;text-wrap:balance}
+  .hero h1 span{display:block;color:var(--blue)}
+  .hero figure{margin:0;text-align:center;background:radial-gradient(ellipse at center,#58c4cf42,transparent 70%)}
+  .hero figure img{width:min(100%,274px);height:auto;border:5px solid #112e47;border-radius:27px;box-shadow:0 15px 32px #06365728}
+  .hero figcaption{margin-top:10px;color:var(--muted);font-size:13px}
+  .scan{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:15px;margin-top:20px}
+  .scan img{border:1px solid var(--line);border-radius:10px}
+  @media(max-width:790px){
+    .hero{grid-template-columns:1fr;text-align:center;gap:16px;padding:32px 20px}
+    .hero .cta{justify-content:center}
+    .hero .scan{display:none}
+    .hero figure img{width:min(80%,250px)}
+    nav.links{display:flex}
+    nav.links a:not(.btn){display:none}
+    nav.links a.btn{padding:8px 14px}
+  }
   h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.025em;margin:18px 0 14px}
   .lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:640px;margin:0 auto 26px}
   .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -108,14 +127,21 @@
 
 <main>
 <section class="hero wrap">
-  <img src="/assets/mark-256.png" alt="Clicksy logo" width="76" height="76">
-  <h1>GLP-1 shot tracker and cost comparison</h1>
-  <p class="lede">When was your last shot? What will your next refill cost? Log injections, set reminders and compare estimated medication costs with Clicksy.</p>
+  <div>
+  <p class="eyebrow">Clicksy for Android</p>
+  <h1>Track your GLP-1 shots. <span>Compare refill costs.</span></h1>
+  <p class="lede">See when you took your last shot, set a reminder for the next one and compare estimated U.S. cash prices before you refill.</p>
   <div class="cta">
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.clicksy.app&amp;hl=en_US&amp;gl=US&amp;referrer=utm_source%3Dlazaruslabs%26utm_medium%3Dwebsite%26utm_campaign%3Dhome">Get it on Google Play</a>
     <a class="btn ghost" href="/pricing">Compare medication prices</a>
   </div>
-  <p class="src" style="margin-top:22px">For patients and providers. Not medical advice.</p>
+  <p class="scan"><img src="/assets/get-android.svg" alt="" width="116" height="116">Scan with your Android camera<br>to open Clicksy on Google Play.</p>
+  <p class="src">Free to download with optional Pro features. For adults 18+. Not medical advice.</p>
+  </div>
+  <figure>
+    <img src="/assets/shot-log.png" alt="Clicksy tracking screen with a sample medication schedule, next dose and weekly progress" width="1080" height="1920" fetchpriority="high">
+    <figcaption>Inside Clicksy · Example data</figcaption>
+  </figure>
 </section>
 
 <section id="what" class="wrap">
